@@ -8,6 +8,16 @@ A full-stack business intelligence project analyzing Chicago Bears franchise per
 
 ---
 
+## Business Impact
+
+- Converted raw sports and financial data into executive-level performance and roster-investment insights
+- Demonstrated an end-to-end business intelligence workflow from data collection and validation through SQL modeling and dashboard delivery
+- Created reusable KPIs, queries, and visualizations to support data-driven decision-making
+- Compared franchise performance against historical and league-wide benchmarks
+- Presented complex data through a clear five-page Power BI reporting experience
+
+---
+
 ## Key Findings
 
 - The Bears went **68-97 (41.2% win rate)** over the decade, consistently below the league average of ~8.5 wins per season
