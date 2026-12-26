@@ -126,7 +126,7 @@ ORDER BY Guaranteed_M DESC;
 
 One issue I ran into: the salary data used full player names (`Jordan Howard`, `Mitchell Trubisky`) while the player stats dataset used nflverse abbreviated names (`J.Howard`, `M.Trubisky`). This meant no joins between the two tables worked at all.
 
-I wrote a separate ETL script (`07_scripts/etl/normalize_salary_player_names.py`) to fix this using a 3-pass matching algorithm:
+I wrote a separate ETL script to fix this. The script is not included in this repository, but the salary file in `02_clean_data/` already has the normalized names. It used a 3-pass matching algorithm:
 
 - **Pass 1** — exact match
 - **Pass 2** — convert full name to `F.Lastname` format
@@ -141,14 +141,10 @@ The script also detects ambiguous cases (like two players with the same initial 
 If you need to rebuild from scratch:
 
 ```bash
-python 03_sql/02_import.py
+python 07_scripts/sql/02_import.py
 ```
 
-Then re-apply views and normalize salary names:
-
-```bash
-python 07_scripts/etl/normalize_salary_player_names.py
-```
+Then re-apply the views in `views/06_views.sql`. Salary names are already normalized in the clean CSV, so no extra step is needed.
 
 ---
 

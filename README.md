@@ -20,12 +20,19 @@ A full-stack business intelligence project analyzing Chicago Bears franchise per
 
 ## Key Findings
 
-- The Bears went **68-97 (41.2% win rate)** over the decade, consistently below the league average of ~8.5 wins per season
-- **2018 was the franchise's best season** — 12 wins, a +138 point differential, and their only top-10 offensive and defensive ranking in the study period
-- **Turnover differential is the strongest predictor of success** — the best season posted a +22 differential, while negative margins consistently corresponded with losing records
-- **2025 showed the clearest offensive improvement** — 441 points scored and ~6,000 total offensive yards, the highest in the decade
-- **$1.18bn in total roster investment** was tracked, with edge defenders (ED) and quarterbacks (QB) receiving the largest allocations at $1.7bn and $1.2bn respectively
+- The Bears went **68-97 (41.2% win rate)** over the decade, averaging 6.8 wins per season against a league average of 8.2
+- **2018 was the franchise's best season** — 12 wins, a +138 point differential, and the league's 3rd-ranked defense, their best of the study period
+- **Turnover differential tracked closely with winning** — the two winning seasons had the two best margins (+12 in 2018, +22 in 2025), and no season with a negative margin finished above .500. It was not enough on its own: 2024 finished 5-12 at +10
+- **2025 showed the clearest offensive improvement** — 441 points scored and 6,454 total offensive yards, both the highest of the decade
+- **$1.18bn in total contract value was active in 2018**, led by edge defenders (ED) at $248M and quarterbacks (QB) at $213M. This is the full value of multi-year deals, not one year of spending
 - **Khalil Mack ($141M) and Jay Cutler ($127M)** held the two largest contracts of the study period
+
+---
+
+## Data Notes
+
+- **Contract totals should not be added across seasons.** A multi-year contract appears once for each season it covers, so summing all ten seasons counts the same deal several times. The position charts on the Roster Investment page cover all ten seasons and include this repetition, so read them as relative weight rather than dollars spent.
+- **Contract data runs through about April 2022.** Later seasons include only deals signed by then (11 contracts in 2025, compared with 171 in 2020), so roster investment and cost per win are understated for recent seasons.
 
 ---
 
@@ -99,7 +106,7 @@ The validated SQL model was imported into Power BI and rebuilt as a semantic dat
 | ![Executive Summary](05_screenshots/phase%204/executive_dashboard_page_1.png) | ![Team Performance](05_screenshots/phase%204/team_performance_page_2.png) |
 | **Executive Summary** | **Team Performance** |
 | ![Player Performance](05_screenshots/phase%204/player_performance_page_3.png) | ![Roster Investment](05_screenshots/phase%204/roster_investment_page_4.png) |
-| **Player Performance** | **Roster Investment** |
+| **Player Performance** | **Roster Investment** (KPI cards filtered to 2018) |
 
 ---
 
@@ -112,7 +119,7 @@ Bearlytics Project/
 ├── 03_sql/               SQLite schema, validation, and business queries
 ├── 04_powerbi/           Power BI report (.pbix) and phase README
 ├── 05_screenshots/       Dashboard screenshots by phase
-├── 06_documentation/     Phase documentation PDFs
+├── 06_documentation/     Data and dimension validation reports
 └── 07_scripts/           Python ETL and validation scripts
 ```
 

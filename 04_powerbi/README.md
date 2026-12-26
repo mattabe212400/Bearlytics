@@ -36,7 +36,9 @@ KPI cards for total passing yards, rushing yards, receiving yards, receptions, a
 ### 04 — Roster Investment
 *"How effectively was roster spending converted into team performance?"*
 
-KPI cards for total contract value ($1.18bn), average contract value, largest contract, guaranteed money, and average contract length. Investment and guaranteed money breakdowns by position, largest player contracts, cost per win by season, and roster investment trend over time.
+KPI cards for total contract value ($1.18bn for the 2018 season shown below), average contract value, largest contract, guaranteed money, and average contract length. Investment and guaranteed money breakdowns by position, largest player contracts, cost per win by season, and roster investment trend over time.
+
+Multi-year contracts appear once per season, so contract totals should be read one season at a time. The position charts cover all ten seasons and count multi-year deals more than once. Contract data runs through about April 2022, so recent seasons are incomplete.
 
 ![Roster Investment](../05_screenshots/phase%204/roster_investment_page_4.png)
 

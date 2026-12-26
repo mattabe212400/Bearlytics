@@ -92,21 +92,21 @@ Play-by-play files are the heaviest source — one compressed `.csv.gz` per seas
 
 ## How to Re-Run Data Collection
 
-The scripts are in `08_scripts/`. They pull directly from nflverse GitHub releases and write output here.
+The scripts are in `07_scripts/`. They pull directly from nflverse GitHub releases and write output here.
 
 ```bash
 # Team stats + game logs (requires nflverse cache)
-python 08_scripts/data_collection/download_nflverse_data.py
+python 07_scripts/data_collection/download_nflverse_data.py
 
 # Team logos
-python 08_scripts/data_collection/download_nfl_team_logos.py
+python 07_scripts/data_collection/download_nfl_team_logos.py
 
 # ETL scripts rebuild the per-season files from cached nflverse data
-python 08_scripts/etl/build_bears_team_stats.py
-python 08_scripts/etl/build_bears_game_logs.py
-python 08_scripts/etl/build_bears_player_stats.py
-python 08_scripts/etl/build_bears_salary_data.py
-python 08_scripts/etl/build_nfl_league_stats.py
+python 07_scripts/etl/build_bears_team_stats.py
+python 07_scripts/etl/build_bears_game_logs.py
+python 07_scripts/etl/build_bears_player_stats.py
+python 07_scripts/etl/build_bears_salary_data.py
+python 07_scripts/etl/build_nfl_league_stats.py
 ```
 
 PBP cache files are large (~100–300 MB each uncompressed). The scripts skip re-downloading if the `.csv.gz` already exists in `_cache/`.

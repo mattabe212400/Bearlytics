@@ -83,11 +83,11 @@ The ETL scripts live in `07_scripts/etl/` and read from the `_cache/` files writ
 To rebuild all clean data from the cached source files:
 
 ```bash
-python 08_scripts/etl/build_bears_team_stats.py
-python 08_scripts/etl/build_bears_game_logs.py
-python 08_scripts/etl/build_bears_player_stats.py
-python 08_scripts/etl/build_bears_salary_data.py
-python 08_scripts/etl/build_nfl_league_stats.py
+python 07_scripts/etl/build_bears_team_stats.py
+python 07_scripts/etl/build_bears_game_logs.py
+python 07_scripts/etl/build_bears_player_stats.py
+python 07_scripts/etl/build_bears_salary_data.py
+python 07_scripts/etl/build_nfl_league_stats.py
 ```
 
 ---
