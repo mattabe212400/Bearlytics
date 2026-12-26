@@ -49,7 +49,7 @@ How Season is derived:
 
 Output:
   01_raw_data/salary_data/bears_salary_{year}.csv   — one file per season
-  03_clean_data/bears_salary_data_2016_2025.csv      — combined master file
+  02_clean_data/fact_tables/bears_salary_data_2016_2025.csv      — combined master file
 
 Setup:
   pip install requests pandas
@@ -73,9 +73,9 @@ TEAM        = "CHI"
 SEASONS     = set(range(2016, 2026))   # 2016 through 2025 inclusive
 
 SCRIPT_DIR  = os.path.dirname(os.path.abspath(__file__))
-SALARY_DIR  = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "01_raw_data", "salary_data"))
-CLEAN_DIR   = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "03_clean_data"))
-CACHE_DIR   = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "01_raw_data", "_cache"))
+SALARY_DIR  = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "..", "01_raw_data", "salary_data"))
+CLEAN_DIR   = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "..", "02_clean_data", "fact_tables"))
+CACHE_DIR   = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "..", "01_raw_data", "_cache"))
 
 CONTRACTS_URL = (
     "https://github.com/nflverse/nflverse-data/releases/download/"

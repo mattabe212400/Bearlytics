@@ -12,7 +12,7 @@ Input:
 
 Output:
   01_raw_data/game_logs/bears_game_log_{year}.csv   — one file per season
-  03_clean_data/bears_game_logs_2016_2025.csv        — combined master file
+  02_clean_data/fact_tables/bears_game_logs_2016_2025.csv        — combined master file
 
 Column notes:
   Home_Away          — "Home" if Bears are the home team, "Away" otherwise
@@ -35,9 +35,9 @@ TEAM    = "CHI"
 SEASONS = list(range(2016, 2026))   # 2016 through 2025 inclusive
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-CACHE_DIR  = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "01_raw_data", "_cache"))
-LOGS_DIR   = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "01_raw_data", "game_logs"))
-CLEAN_DIR  = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "03_clean_data"))
+CACHE_DIR  = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "..", "01_raw_data", "_cache"))
+LOGS_DIR   = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "..", "01_raw_data", "game_logs"))
+CLEAN_DIR  = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "..", "02_clean_data", "fact_tables"))
 
 
 # ---------------------------------------------------------------------------

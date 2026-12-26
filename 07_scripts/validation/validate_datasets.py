@@ -4,7 +4,7 @@ validate_datasets.py
 
 Phase 2 — Bearlytics data quality audit.
 
-Reads each master CSV in 03_clean_data/ and runs structured checks.
+Reads each master CSV in 02_clean_data/ and runs structured checks.
 DOES NOT modify any dataset — reporting only.
 
 Checks performed per dataset:
@@ -19,7 +19,7 @@ Checks performed per dataset:
 
 Outputs:
   Terminal:  formatted findings per dataset + summary table
-  07_documentation/data_validation_report.md
+  06_documentation/data_validation_report.md
 """
 
 import os
@@ -33,8 +33,8 @@ import pandas as pd
 # ---------------------------------------------------------------------------
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-CLEAN_DIR  = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "03_clean_data"))
-DOCS_DIR   = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "07_documentation"))
+CLEAN_DIR  = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "..", "02_clean_data"))
+DOCS_DIR   = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "..", "06_documentation"))
 
 SEASON_MIN = 2016
 SEASON_MAX = 2025
@@ -321,7 +321,7 @@ def chk_player_names(df: pd.DataFrame) -> list:
 # ---------------------------------------------------------------------------
 
 def validate_dataset(filename: str, config: dict) -> tuple:
-    path = os.path.join(CLEAN_DIR, filename)
+    path = os.path.join(CLEAN_DIR, "fact_tables", filename)
 
     if not os.path.exists(path):
         return None, [Finding("File exists", "ERROR", f"Not found: {path}")]

@@ -4,7 +4,7 @@ validate_dimension_tables.py
 
 Phase 2 — dimension table quality audit.
 
-Validates the four dimension tables in 03_clean_data/:
+Validates the four dimension tables in 02_clean_data/:
   date_dimension.csv
   dim_players.csv
   dim_positions.csv
@@ -25,7 +25,7 @@ DOES NOT modify any dataset — reporting only.
 
 Outputs:
   Terminal:  per-table findings + summary
-  07_documentation/dimension_validation_report.md
+  06_documentation/dimension_validation_report.md
 """
 
 import os
@@ -39,8 +39,8 @@ import pandas as pd
 # ---------------------------------------------------------------------------
 
 SCRIPT_DIR   = os.path.dirname(os.path.abspath(__file__))
-CLEAN_DIR    = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "03_clean_data"))
-DOCS_DIR     = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "07_documentation"))
+CLEAN_DIR    = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "..", "02_clean_data"))
+DOCS_DIR     = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "..", "06_documentation"))
 
 REPORT_FILE  = os.path.join(DOCS_DIR, "dimension_validation_report.md")
 
@@ -53,8 +53,8 @@ DIMENSIONS: dict[str, str] = {
 }
 
 # Reference fact tables used in cross-table checks
-LEAGUE_STATS_FILE  = os.path.join(CLEAN_DIR, "nfl_league_stats_2016_2025.csv")
-PLAYER_STATS_FILE  = os.path.join(CLEAN_DIR, "bears_player_stats_2016_2025.csv")
+LEAGUE_STATS_FILE  = os.path.join(CLEAN_DIR, "fact_tables", "nfl_league_stats_2016_2025.csv")
+PLAYER_STATS_FILE  = os.path.join(CLEAN_DIR, "fact_tables", "bears_player_stats_2016_2025.csv")
 
 # Valid values for dim_positions.Position_Group
 VALID_POSITION_GROUPS = {"Offense", "Defense", "Special Teams", "Unknown"}
@@ -245,7 +245,7 @@ def chk_positions_coverage(dim_positions_df: pd.DataFrame) -> list:
 # ---------------------------------------------------------------------------
 
 def validate_dimension(filename: str, pk_col: str) -> tuple:
-    path = os.path.join(CLEAN_DIR, filename)
+    path = os.path.join(CLEAN_DIR, "dimension_tables", filename)
 
     if not os.path.exists(path):
         return None, [Finding("File exists", "ERROR", f"Not found: {path}")]

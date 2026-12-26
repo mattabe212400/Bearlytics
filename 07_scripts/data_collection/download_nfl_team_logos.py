@@ -40,7 +40,7 @@ except ImportError:
 # ---------------------------------------------------------------------------
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-LOGOS_DIR  = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "01_raw_data", "logos"))
+LOGOS_DIR  = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "..", "01_raw_data", "logos"))
 
 TEAMS_CSV_URL = (
     "https://github.com/nflverse/nflverse-data/releases/download/"

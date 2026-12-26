@@ -90,7 +90,7 @@ python 07_scripts/validation/validate_datasets.py
 
 | Script | What It Does |
 |---|---|
-| `02_import.py` | Creates `bearlytics.db` (SQLite), applies the schema from `03_sql/01_schema.sql`, and bulk-imports all 9 clean CSVs into their respective tables |
+| `02_import.py` | Creates `bearlytics.db` (SQLite), applies the schema from `03_sql/schema/01_schema.sql`, and bulk-imports all 9 clean CSVs into their respective tables |
 
 **Run order:** Run last, after all ETL, modeling, and validation is complete.
 
@@ -117,6 +117,12 @@ python 07_scripts/sql/02_import.py
 12. validation/validate_dimension_tables.py
 13. sql/02_import.py
 ```
+
+### Rebuilding the Published Version
+
+The CSVs in `02_clean_data/` are the snapshot behind the dashboard. To rebuild the database from them, run only step 13, then apply `03_sql/views/06_views.sql`.
+
+Steps 1 to 6 download current nflverse data, so the results will not match the dashboard. They also overwrite two cleanup steps that are not scripted here: player positions in the player stats file and shortened names in the salary file. Work on a copy if you run them.
 
 ## Dependencies
 

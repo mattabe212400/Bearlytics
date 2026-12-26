@@ -13,7 +13,7 @@ Input (must already exist):
 
 Output:
   01_raw_data/team_stats/bears_team_stats_{year}.csv   — one file per season
-  03_clean_data/bears_team_stats_2016_2025.csv          — combined master file
+  02_clean_data/fact_tables/bears_team_stats_2016_2025.csv          — combined master file
 
 Column sources:
   FROM schedules.csv  : Season, Wins, Losses, Ties, Points_For, Points_Against,
@@ -41,9 +41,9 @@ TEAM    = "CHI"
 SEASONS = list(range(2016, 2026))   # 2016 through 2025 inclusive
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-CACHE_DIR  = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "01_raw_data", "_cache"))
-SEASON_DIR = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "01_raw_data", "team_stats"))
-CLEAN_DIR  = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "03_clean_data"))
+CACHE_DIR  = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "..", "01_raw_data", "_cache"))
+SEASON_DIR = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "..", "01_raw_data", "team_stats"))
+CLEAN_DIR  = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "..", "02_clean_data", "fact_tables"))
 
 # Only load the PBP columns this script actually uses
 LOAD_COLS = [

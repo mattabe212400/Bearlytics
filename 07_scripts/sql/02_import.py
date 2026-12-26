@@ -1,6 +1,6 @@
 """
 Phase 3 - Import clean CSVs into bearlytics.db
-Run from any directory:  python 03_sql/02_import.py
+Run from any directory:  python 07_scripts/sql/02_import.py
 """
 
 import sqlite3
@@ -13,10 +13,11 @@ import pandas as pd
 # Paths
 # ---------------------------------------------------------------------------
 SCRIPT_DIR   = os.path.dirname(os.path.abspath(__file__))
-PROJECT_DIR  = os.path.dirname(SCRIPT_DIR)
+PROJECT_DIR  = os.path.dirname(os.path.dirname(SCRIPT_DIR))
+SQL_DIR      = os.path.join(PROJECT_DIR, "03_sql")
 CLEAN_DIR    = os.path.join(PROJECT_DIR, "02_clean_data")
-DB_PATH      = os.path.join(SCRIPT_DIR, "bearlytics.db")
-SCHEMA_PATH  = os.path.join(SCRIPT_DIR, "01_schema.sql")
+DB_PATH      = os.path.join(SQL_DIR, "bearlytics.db")
+SCHEMA_PATH  = os.path.join(SQL_DIR, "schema", "01_schema.sql")
 
 # CSV path (relative to CLEAN_DIR) -> target table name
 CSV_TABLE_MAP = [

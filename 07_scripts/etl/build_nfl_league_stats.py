@@ -13,7 +13,7 @@ Input (must already exist):
 
 Output:
   01_raw_data/league_stats/nfl_league_stats_{year}.csv   — one file per season
-  03_clean_data/nfl_league_stats_2016_2025.csv            — combined master file
+  02_clean_data/fact_tables/nfl_league_stats_2016_2025.csv            — combined master file
 
 Column sources:
   FROM schedules.csv  : Wins, Losses, Ties, Win_Percentage,
@@ -46,9 +46,9 @@ import pandas as pd
 SEASONS = list(range(2016, 2026))   # 2016 through 2025 inclusive
 
 SCRIPT_DIR   = os.path.dirname(os.path.abspath(__file__))
-CACHE_DIR    = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "01_raw_data", "_cache"))
-LEAGUE_DIR   = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "01_raw_data", "league_stats"))
-CLEAN_DIR    = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "03_clean_data"))
+CACHE_DIR    = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "..", "01_raw_data", "_cache"))
+LEAGUE_DIR   = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "..", "01_raw_data", "league_stats"))
+CLEAN_DIR    = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "..", "02_clean_data", "fact_tables"))
 
 # Columns needed from the PBP files (avoids loading all ~370 columns)
 PBP_COLS = [

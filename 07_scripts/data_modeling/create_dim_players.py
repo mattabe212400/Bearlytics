@@ -3,7 +3,7 @@
 create_dim_players.py
 
 Builds a player dimension table for Power BI by combining unique players from
-bears_player_stats_2016_2025.csv and bears_salary_data_2016_2025.csv.
+bears_player_stats_2016_2025.csv and the per-season raw salary files.
 
 Name format difference:
   player_stats  →  PBP abbreviated  :  "M.Trubisky", "D.Montgomery"
@@ -31,16 +31,17 @@ Output columns:
   Last_Season      — latest  season the player appears in either dataset
 
 Input:
-  03_clean_data/bears_player_stats_2016_2025.csv
-  03_clean_data/bears_salary_data_2016_2025.csv
+  02_clean_data/fact_tables/bears_player_stats_2016_2025.csv
+  01_raw_data/salary_data/bears_salary_{year}.csv   (full player names)
 
 Output:
-  03_clean_data/dim_players.csv
+  02_clean_data/dimension_tables/dim_players.csv
 
 Setup:
   pip install pandas
 """
 
+import glob
 import os
 import sys
 
@@ -51,11 +52,13 @@ import pandas as pd
 # ---------------------------------------------------------------------------
 
 SCRIPT_DIR  = os.path.dirname(os.path.abspath(__file__))
-CLEAN_DIR   = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "03_clean_data"))
+CLEAN_DIR   = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "..", "02_clean_data"))
 
-STATS_FILE  = os.path.join(CLEAN_DIR, "bears_player_stats_2016_2025.csv")
-SALARY_FILE = os.path.join(CLEAN_DIR, "bears_salary_data_2016_2025.csv")
-OUTPUT_FILE = os.path.join(CLEAN_DIR, "dim_players.csv")
+STATS_FILE  = os.path.join(CLEAN_DIR, "fact_tables", "bears_player_stats_2016_2025.csv")
+# Per-season raw files keep full player names. The combined file in 02_clean_data
+# has some names already shortened, which would list those players twice.
+SALARY_DIR  = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "..", "01_raw_data", "salary_data"))
+OUTPUT_FILE = os.path.join(CLEAN_DIR, "dimension_tables", "dim_players.csv")
 
 # ---------------------------------------------------------------------------
 # Name utilities
@@ -222,14 +225,25 @@ def build_dim_players(stats_summary: dict, salary_summary: dict) -> pd.DataFrame
 
 def main() -> None:
     # Verify input files exist
-    for path, label in [(STATS_FILE, "player stats"), (SALARY_FILE, "salary data")]:
+    for path, label in [(STATS_FILE, "player stats"), (SALARY_DIR, "salary data")]:
         if not os.path.exists(path):
             sys.exit(f"File not found: {path}  ({label})")
 
     # Load datasets
     print("Loading datasets ...", end=" ", flush=True)
     stats_df  = pd.read_csv(STATS_FILE,  low_memory=False)
-    salary_df = pd.read_csv(SALARY_FILE, low_memory=False)
+    # One player can appear with and without a suffix ("A.Robinson II" in 2018,
+    # "A.Robinson" after). Use the shorter form when both exist.
+    names = set(stats_df["Player_Name"])
+    stats_df["Player_Name"] = stats_df["Player_Name"].map(
+        lambda n: n.rsplit(" ", 1)[0]
+        if n.rsplit(" ", 1)[-1].lower().rstrip(".") in _SUFFIXES and n.rsplit(" ", 1)[0] in names
+        else n
+    )
+    salary_df = pd.concat(
+        [pd.read_csv(f, low_memory=False) for f in sorted(glob.glob(os.path.join(SALARY_DIR, "bears_salary_*.csv")))],
+        ignore_index=True,
+    )
     print(f"player stats: {len(stats_df):,} rows  |  salary: {len(salary_df):,} rows")
 
     # Summarise each dataset to one record per player

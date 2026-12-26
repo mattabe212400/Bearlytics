@@ -46,8 +46,8 @@ TEAM    = "CHI"
 SEASONS = list(range(2016, 2026))   # 2016 through 2025 inclusive
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-OUTPUT_DIR = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "01_raw_data", "team_stats"))
-CACHE_DIR  = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "01_raw_data", "_cache"))
+OUTPUT_DIR = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "..", "01_raw_data", "team_stats"))
+CACHE_DIR  = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "..", "01_raw_data", "_cache"))
 
 SCHEDULES_URL    = "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
 PBP_URL_TEMPLATE = "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_{year}.csv.gz"

@@ -16,10 +16,10 @@ Output columns:
   Nickname    — team nickname without city (e.g. Bears)
 
 Input:
-  03_clean_data/nfl_league_stats_2016_2025.csv
+  02_clean_data/fact_tables/nfl_league_stats_2016_2025.csv
 
 Output:
-  03_clean_data/dim_teams.csv
+  02_clean_data/dimension_tables/dim_teams.csv
 """
 
 import os
@@ -32,10 +32,10 @@ import pandas as pd
 # ---------------------------------------------------------------------------
 
 SCRIPT_DIR   = os.path.dirname(os.path.abspath(__file__))
-CLEAN_DIR    = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "03_clean_data"))
+CLEAN_DIR    = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "..", "02_clean_data"))
 
-INPUT_FILE   = os.path.join(CLEAN_DIR, "nfl_league_stats_2016_2025.csv")
-OUTPUT_FILE  = os.path.join(CLEAN_DIR, "dim_teams.csv")
+INPUT_FILE   = os.path.join(CLEAN_DIR, "fact_tables", "nfl_league_stats_2016_2025.csv")
+OUTPUT_FILE  = os.path.join(CLEAN_DIR, "dimension_tables", "dim_teams.csv")
 
 # ---------------------------------------------------------------------------
 # Static lookup — all 32 current NFL franchises

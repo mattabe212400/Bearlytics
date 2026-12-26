@@ -12,7 +12,7 @@ Input:
 
 Output:
   01_raw_data/player_stats/bears_player_stats_{year}.csv   — one per season
-  03_clean_data/bears_player_stats_2016_2025.csv            — combined master
+  02_clean_data/fact_tables/bears_player_stats_2016_2025.csv            — combined master
 
 Column notes:
   Position     — LEFT BLANK intentionally. Play-by-play data records player
@@ -60,9 +60,9 @@ TEAM    = "CHI"
 SEASONS = list(range(2016, 2026))
 
 SCRIPT_DIR  = os.path.dirname(os.path.abspath(__file__))
-CACHE_DIR   = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "01_raw_data", "_cache"))
-PLAYER_DIR  = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "01_raw_data", "player_stats"))
-CLEAN_DIR   = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "03_clean_data"))
+CACHE_DIR   = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "..", "01_raw_data", "_cache"))
+PLAYER_DIR  = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "..", "01_raw_data", "player_stats"))
+CLEAN_DIR   = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "..", "02_clean_data", "fact_tables"))
 
 # Only load the columns this script needs (avoids pulling all ~370 columns)
 LOAD_COLS = [

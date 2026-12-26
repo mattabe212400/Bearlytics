@@ -11,10 +11,10 @@ Output columns:
   Position_Group — Offense | Defense | Special Teams | Unknown
 
 Input:
-  03_clean_data/dim_players.csv
+  02_clean_data/dimension_tables/dim_players.csv
 
 Output:
-  03_clean_data/dim_positions.csv
+  02_clean_data/dimension_tables/dim_positions.csv
 """
 
 import os
@@ -27,10 +27,10 @@ import pandas as pd
 # ---------------------------------------------------------------------------
 
 SCRIPT_DIR   = os.path.dirname(os.path.abspath(__file__))
-CLEAN_DIR    = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "03_clean_data"))
+CLEAN_DIR    = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "..", "02_clean_data"))
 
-INPUT_FILE   = os.path.join(CLEAN_DIR, "dim_players.csv")
-OUTPUT_FILE  = os.path.join(CLEAN_DIR, "dim_positions.csv")
+INPUT_FILE   = os.path.join(CLEAN_DIR, "dimension_tables", "dim_players.csv")
+OUTPUT_FILE  = os.path.join(CLEAN_DIR, "dimension_tables", "dim_positions.csv")
 
 # ---------------------------------------------------------------------------
 # Position → Position_Group mapping
